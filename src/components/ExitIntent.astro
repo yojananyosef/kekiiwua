@@ -1,0 +1,53 @@
+---
+import { BRAND, MESSAGES } from '../constants';
+import WhatsAppButton from './WhatsAppButton.astro';
+---
+<div id="exit-popup" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-[100] p-4">
+  <div class="bg-brand-blue border-2 border-neon-growth p-8 max-w-md rounded-3xl text-center shadow-[0_0_50px_rgba(57,255,20,0.2)]">
+    <div class="w-20 h-20 bg-neon-growth/10 text-neon-growth rounded-full flex items-center justify-center mx-auto mb-6">
+      <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+    </div>
+    <h2 class="text-3xl font-bold text-white mb-4 italic uppercase tracking-tighter">¿TU NEGOCIO ES ESCALABLE?</h2>
+    <p class="text-gray-300 mb-8">Antes de irte, solicita una <span class="text-white font-bold">Evaluación de Factibilidad</span> gratuita. Te diremos con honestidad si podemos invertir in tu marca.</p>
+    
+    <WhatsAppButton 
+      text="SOLICITAR EVALUACIÓN GRATUITA" 
+      message={MESSAGES.exitIntent}
+      variant="primary"
+      className="w-full"
+    />
+
+    <button id="close-popup" class="mt-6 text-gray-500 text-sm underline hover:text-gray-400 transition-colors">
+      Cerrar, prefiero seguir asumiendo todo el riesgo
+    </button>
+  </div>
+</div>
+
+<script>
+  const popup = document.getElementById('exit-popup');
+  const closeBtn = document.getElementById('close-popup');
+
+  // Solo mostrar si no se ha mostrado en esta sesión
+  const hasShown = sessionStorage.getItem('exitPopupShown');
+
+  if (!hasShown) {
+    document.addEventListener('mouseleave', (e) => {
+      // e.clientY < 0 detecta cuando el mouse sale por la parte superior (intento de cerrar pestaña)
+      if (e.clientY < 0) {
+        popup?.classList.remove('hidden');
+        sessionStorage.setItem('exitPopupShown', 'true');
+      }
+    });
+  }
+
+  closeBtn?.addEventListener('click', () => {
+    popup?.classList.add('hidden');
+  });
+
+  // También cerrar si hacen clic fuera del modal
+  popup?.addEventListener('click', (e) => {
+    if (e.target === popup) {
+      popup.classList.add('hidden');
+    }
+  });
+</script>

@@ -1,0 +1,81 @@
+---
+import { BRAND, MESSAGES } from '../constants';
+import WhatsAppButton from './WhatsAppButton.astro';
+---
+<section class="py-24 bg-brand-blue relative overflow-hidden">
+  <div class="container mx-auto px-4">
+    <div class="flex flex-col lg:flex-row items-center gap-16">
+      <div class="lg:w-1/2">
+        <h2 class="text-4xl md:text-5xl font-bold mb-8">
+          Caso de Éxito: <span class="text-neon-growth">PulidosYa</span>
+        </h2>
+        
+        <div class="space-y-6 mb-10">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-neon-growth/20 rounded-lg flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-neon-growth" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+            </div>
+            <div>
+              <h4 class="text-xl font-bold">Escalado a 5 Cifras</h4>
+              <p class="text-gray-400">Pasaron de depender del boca a boca a una máquina de ventas predecible.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-neon-growth/20 rounded-lg flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-neon-growth" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+            </div>
+            <div>
+              <h4 class="text-xl font-bold">Inversión 100% Kekiiwua</h4>
+              <p class="text-gray-400">Cero costo de pauta para el cliente. Nosotros asumimos el riesgo total.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 items-center">
+          <WhatsAppButton 
+            text="Descargar Caso (PDF)" 
+            message={MESSAGES.caseStudy}
+            variant="outline"
+          >
+            <svg slot="icon" class="w-6 h-6 text-neon-growth" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </WhatsAppButton>
+          
+          <a 
+            href={BRAND.urls.pulidosYa} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto text-sm text-gray-400 hover:text-neon-growth transition-colors flex items-center gap-2 underline decoration-gray-600 underline-offset-4"
+          >
+            Ver sitio web en vivo
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:w-1/2 relative">
+        <div class="bg-gradient-to-tr from-neon-growth/20 to-transparent absolute inset-0 blur-3xl rounded-full"></div>
+        <div class="relative bg-white/5 border border-white/10 p-4 rounded-[2rem] backdrop-blur-sm">
+          <img 
+            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800"
+            alt="Dashboard de resultados" 
+            class="rounded-2xl shadow-2xl"
+          />
+          <div class="absolute bottom-8 right-8 bg-brand-blue p-4 rounded-xl border border-neon-growth shadow-2xl">
+            <p class="text-neon-growth font-bold flex items-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              ROI VERIFICADO
+            </p>
+            <p class="text-[10px] text-gray-500 mt-1 uppercase tracking-widest text-center">{BRAND.urls.pulidosYa.replace('https://', '').replace('/', '')}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

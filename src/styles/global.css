@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Inter:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-blue: #0A192F;
+  --neon-growth: #39FF14;
+}
+
+body {
+  @apply bg-brand-blue text-white font-inter overflow-x-hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-montserrat;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400;
+}
+
+.btn-primary {
+  @apply bg-neon-growth text-brand-blue font-bold py-4 px-8 rounded-full transition-transform hover:scale-105 active:scale-95 inline-block text-center;
+}

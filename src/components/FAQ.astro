@@ -1,0 +1,55 @@
+---
+const faqs = [
+  {
+    q: "¿Por qué invertirían en mi negocio y no en el de otro?",
+    a: "Solo aceptamos negocios con un servicio validado, capacidad de escala y una facturación mínima de $40.000.000 CLP/mes. Si tu negocio tiene el potencial de 5x o 10x, nosotros ponemos el combustible."
+  },
+  {
+    q: "¿Qué pasa si las campañas no funcionan?",
+    a: "Nosotros asumimos la pérdida de la inversión publicitaria y las horas de trabajo. Tú no nos debes nada. Es el riesgo que tomamos como socios."
+  },
+  {
+    q: "¿Tengo que firmar un contrato de exclusividad?",
+    a: "Sí. Para que el modelo 60/40 funcione, necesitamos ser tus únicos socios de crecimiento en el canal digital durante la duración de la alianza."
+  },
+  {
+    q: "¿Cómo se calcula la utilidad neta?",
+    a: "Establecemos un costo de producto/servicio fijo antes de empezar. La diferencia entre el precio de venta y (costo + inversión publicitaria) es lo que dividimos."
+  }
+];
+---
+<section class="py-24 bg-brand-blue text-white">
+  <div class="container mx-auto px-4 max-w-3xl">
+    <h2 class="text-4xl font-bold mb-12 text-center">Preguntas de Calificación</h2>
+    
+    <div class="space-y-6">
+      {faqs.map((faq) => (
+        <details class="group bg-white/5 border border-white/10 rounded-2xl p-6 [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer">
+            <h3 class="text-xl font-bold pr-4">{faq.q}</h3>
+            <span class="text-neon-growth transition-transform group-open:rotate-180">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </span>
+          </summary>
+          <div class="mt-4 text-gray-400 leading-relaxed">
+            {faq.a}
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <div class="mt-16 bg-neon-growth/10 border border-neon-growth/30 p-8 rounded-3xl text-center">
+      <h3 class="text-2xl font-bold mb-4">¿Tu negocio factura más de $40M CLP/mes?</h3>
+      <p class="text-gray-300 mb-8">
+        Si cumples con los requisitos, puedes postularte para una de las 2 vacantes mensuales.
+      </p>
+      <a 
+        href={`https://wa.me/56929687465?text=${encodeURIComponent("Hola, quiero postular mi negocio para una alianza estratégica. Mi empresa es [Nombre] y facturamos [Monto] mensual. Estoy interesado en el modelo de riesgo compartido.")}`}
+        target="_blank"
+        class="btn-primary"
+      >
+        Postular Mi Negocio vía WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
